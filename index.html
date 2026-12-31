@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trusted Data Agent</title>
+<meta name="description" content="An AI agent that answers data questions, and a test that measures how often it is right.">
+<meta property="og:title" content="Trusted Data Agent: the robot that counted wrong">
+<meta property="og:description" content="Same AI model, same 22 questions. 9 right without definitions, 22 right with them.">
+<meta property="og:image" content="https://hw0006.github.io/trusted-data-agent-showcase/img/share.jpg">
+<style>
+:root{color-scheme:light;--paper:#fdf0df;--ink:#2b2a2c;--teal:#17605c;--yellow:#f8cf6d;--red:#c13a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main>*,footer{padding:0 max(20px,calc(50vw - 560px))}
+h1,h2{font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:28px;margin-bottom:14px}
+p{max-width:66ch;margin:0 0 14px}
+.top{padding-top:44px;padding-bottom:28px}.top p{font-size:20px;margin:14px 0 22px}
+.comic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.comic img{display:block;width:100%;height:auto}
+.note{font-size:15px;padding-top:12px}
+section{padding-top:52px!important;padding-bottom:52px!important}
+.teal{background:var(--teal);color:#fff;margin-top:44px}
+.yellow{background:var(--yellow)}
+table{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 20px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid #ffffff55;vertical-align:top}
+tr:last-child td{font-weight:700;border:0}
+dl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 28px;margin:0}dt{font-weight:700}dd{margin:0}
+li{max-width:66ch;margin-bottom:8px}ul{padding-left:22px;margin:0}
+footer{padding-top:28px;padding-bottom:40px;font-size:15px}
+@media(max-width:640px){.comic{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:14px}table{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<h1>The robot that counted wrong</h1>
+<p>Trusted Data Agent is an AI agent that answers data questions, and a test that measures how often it is right.</p>
+</div>
+<div class="comic">
+<img src="img/panel-1.webp" width="697" height="478" alt="A nurse asks a robot: How many hours did people watch in November? The robot says: Easy! 7,663!">
+<img src="img/panel-2.webp" width="697" height="478" alt="The nurse says: Hmm. That looks too high. What did you count? The robot says: Everything!">
+<img src="img/panel-3.webp" width="697" height="478" alt="Test accounts that watch TV all day, and plays saved twice. The robot had counted all of it. The test dummies say: We are not real people. A ticket says: I am the same play. Twice.">
+<img src="img/panel-4.webp" width="697" height="478" alt="The sad robot says: Nobody told me those don't count! The nurse hands it a notebook called What our words mean, and says: Awww, that is okay. We'll find something to help you.">
+<img src="img/panel-5.webp" width="697" height="478" alt="The robot says: 4,950! And here is how I got it. Its page says no test accounts, each play counted once, by local date. Careful: Nov 17 is missing most of its TV data.">
+<img src="img/panel-6.webp" width="697" height="478" alt="22 test questions. Without the notebook, 9 right. With the notebook, 22 right. The robot says: I could always count. I just needed to know what counts.">
+</div>
+<p class="note">Comic art made with AI.</p>
+
+<section class="teal">
+<h2>The same model went from 9 right to 22</h2>
+<p>Claude answered the same 22 questions two ways: seeing only the database tables, and with written definitions too. Each answer was graded by running its query and comparing the result.</p>
+<table>
+<thead><tr><th>Questions</th><th>Tables only</th><th>With definitions</th></tr></thead>
+<tbody>
+<tr><td>Simple</td><td>4 of 4</td><td>4 of 4</td></tr>
+<tr><td>Need a company definition</td><td>1 of 14</td><td>14 of 14</td></tr>
+<tr><td>Data does not exist</td><td>4 of 4</td><td>4 of 4</td></tr>
+<tr><td>All</td><td>9 of 22</td><td>22 of 22</td></tr>
+</tbody></table>
+<p>With tables only, the 13 misses were 9 wrong answers and 4 times it said it could not answer.</p>
+</section>
+
+<section>
+<h2>How it works</h2>
+<dl>
+<dt>The notebook</dt><dd>13 short definitions of metrics, codes and tables. Each has an owner and a review date.</dd>
+<dt>The agent</dt><dd>Finds the definitions a question needs, then Claude writes one read-only database query.</dd>
+<dt>The auditor</dt><dd>Checks for duplicates, stale tables and missing days, and adds a warning to the answer.</dd>
+<dt>The test</dt><dd>22 questions with known answers. A release passes only at 90% right or better, with at most 5% wrong.</dd>
+<dt>Other AI tools</dt><dd>Can use it through an MCP server.</dd>
+</dl>
+</section>
+
+<section class="yellow">
+<h2>What this does not prove</h2>
+<ul>
+<li>The streaming data is made up, and so are the definitions. It is not any company’s data.</li>
+<li>The correct answers follow the same definitions the agent was given. The test shows that definitions help, not that the AI is always right.</li>
+<li>22 questions is a small test, and a perfect score means it is now too easy. Harder questions come next.</li>
+</ul>
+</section>
+</main>
+<footer>By Heidi Wang. Built with Claude Code, using Python, DuckDB and Claude.</footer>
+</body>
+</html>
