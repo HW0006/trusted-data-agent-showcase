@@ -19,6 +19,7 @@ p{max-width:66ch;margin:0 0 14px}
 .top{padding-top:44px;padding-bottom:28px}.top p{font-size:20px;margin:14px 0 22px}
 .comic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .comic img{display:block;width:100%;height:auto}
+video{display:block;width:100%;height:auto;border-radius:12px;border:4px solid var(--ink)}.run{padding-top:0!important}
 .note{font-size:15px;padding-top:12px}
 section{padding-top:52px!important;padding-bottom:52px!important}
 .teal{background:var(--teal);color:#fff;margin-top:44px}
@@ -69,8 +70,15 @@ footer{padding-top:28px;padding-bottom:40px;font-size:15px}
 <dt>The agent</dt><dd>Finds the definitions a question needs, then Claude writes one read-only database query.</dd>
 <dt>The auditor</dt><dd>Checks for duplicates, stale tables and missing days, and adds a warning to the answer.</dd>
 <dt>The test</dt><dd>22 questions with known answers. A release passes only at 90% right or better, with at most 5% wrong.</dd>
+<dt>The data pipeline</dt><dd>A Spark job checks each month of data in Apache Iceberg and publishes it only if it passes. A small demo on one computer.</dd>
 <dt>Other AI tools</dt><dd>Can use it through an MCP server.</dd>
 </dl>
+</section>
+
+<section class="run">
+<h2>Watch the data pipeline run</h2>
+<p>It loads three months of clean data, then blocks a bad batch with duplicates and test accounts. This is a replay of a real run, with the waiting cut out. The project code is private.</p>
+<video controls preload="none" playsinline poster="img/video-poster.jpg" width="1920" height="1080" aria-label="A 52-second video with captions, showing the commands to run the Spark pipeline and its output"><source src="run-spark-pipeline.mp4" type="video/mp4"></video>
 </section>
 
 <section class="yellow">
